@@ -234,6 +234,13 @@ To stop unlocking, remove `gpu_unlock.targets=` from the kernel command line;
 for a one-off boot, delete it in the bootloader's edit screen. Removing the
 packages also removes the module and the initramfs drop-ins.
 
+If the system hangs or the desktop stops responding after you enable the
+unlock, boot once without `gpu_unlock.targets=` before changing anything else.
+If that boot is fine, check the failed boot's log with
+`journalctl -k -b -1 | grep gpu_unlock` (`journalctl --list-boots` lists older
+boots; this needs a persistent journal) and include it in an
+[unlock failure report](https://github.com/Zagitta/gpu-unlock/issues/new?template=unlock-failure.yml).
+
 If the firmware on a card never stops, the module logs it and keeps the DMA
 buffers that firmware may still use until the next power off. Power off
 before trying again.
